@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ink text-zinc-100 font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-bold;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto max-w-7xl px-4 sm:px-6;
+  }
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+  .card {
+    @apply rounded-2xl border border-white/[0.08] bg-graphite shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-amber px-5 py-3 font-bold text-ink transition hover:brightness-110 hover:-translate-y-0.5 cursor-pointer disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-bold text-zinc-100 transition hover:border-amber hover:text-amber cursor-pointer;
+  }
+  .chip {
+    @apply rounded-full border border-white/15 px-4 py-2 text-sm text-zinc-200 transition hover:border-amber cursor-pointer;
+  }
+  .chip.on {
+    @apply bg-amber border-amber text-ink font-bold;
+  }
+  .field {
+    @apply w-full rounded-xl border border-white/15 bg-zinc-900 px-3 py-3 text-sm text-zinc-100 focus:border-amber focus:outline-none;
+  }
+  .label {
+    @apply mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-400;
+  }
+  .glow-amber {
+    @apply absolute rounded-full bg-amber/20 blur-3xl pointer-events-none;
+  }
+}
+
+/* Carbon fiber texture */
+.carbon {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 3px, transparent 3px 6px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.02) 0 3px, transparent 3px 6px);
+}
+
+/* Animated ambient fluid background */
+.fluid {
+  background:
+    radial-gradient(60% 60% at 75% 25%, rgba(255,178,26,.25), transparent),
+    radial-gradient(50% 60% at 15% 85%, rgba(180,83,9,.25), transparent);
+  animation: flow 12s ease-in-out infinite alternate;
+}
+@keyframes flow {
+  to { transform: translate(-3%, 4%) scale(1.15); }
+}
+
+/* Studio product-shot backdrop: radial glow + floor reflection */
+.studio {
+  background:
+    radial-gradient(70% 55% at 50% 32%, rgba(255,255,255,.10), rgba(255,255,255,.02) 55%, transparent),
+    linear-gradient(to bottom, #1a1a20 0%, #141418 62%, #0e0e12 100%);
+}
+.studio::after {
+  content: '';
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 6%;
+  height: 14%;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255,178,26,.16), transparent 70%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+/* Brands marquee */
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 25s linear infinite;
+}
+.track:hover { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Route fade/slide transition */
+.page-enter {
+  animation: pageIn .45s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
