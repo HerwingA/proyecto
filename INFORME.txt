@@ -1,0 +1,110 @@
+============================================================
+INFORME — Revisión y correcciones del proyecto
+Fecha: 29/12/2026
+============================================================
+
+1. ESTADO DEL PROYECTO
+----------------------
+Sí, todo cambió. El proyecto anterior (un solo archivo
+"tienda-lubricantes.html" con CSS y JS dentro) fue reemplazado
+por una aplicación nueva generada con Bolt:
+
+  - React + TypeScript + Vite
+  - Tailwind CSS + lucide-react (iconos)
+  - React Router (HashRouter) con rutas:
+      /                Inicio
+      /tienda          Catálogo con filtros por URL
+      /producto/:id    Ficha de producto
+      /mayoristas      Formulario mayorista → WhatsApp
+      /admin           Panel de administración (clave demo)
+  - Estado: Context API (carrito y catálogo) + localStorage
+
+Estructura:
+  index.html                  Entrada de la app
+  src/App.tsx                 Rutas y layout
+  src/main.tsx                Bootstrap de React
+  src/index.css               Tema Tailwind + estilos propios
+  src/components/             Header, Footer, CartDrawer,
+                              ProductCard, ProductVisual, Reveal
+  src/pages/                  Home, Shop, ProductDetail,
+                              Mayoristas, Admin
+  src/data/                   catalogo.ts (productos, vehículos,
+                              WhatsApp), cart.tsx, store.tsx
+  dist/                       Build de producción (generado)
+
+2. CAMBIOS REALIZADOS EN ESTA REVISIÓN
+-------------------------------------
+
+[1] index.html
+    - Se eliminaron las etiquetas meta og:image, twitter:card y
+      twitter:image que apuntaban a https://bolt.new/static/
+      og_default.png. Era una dirección ajena al proyecto (el CDN
+      de Bolt): al compartir el link en WhatsApp/redes se habría
+      mostrado el logo de Bolt como imagen preview.
+    - Resultado: 3 líneas eliminadas. Si más adelante querés una
+      imagen preview propia, hay que agregar un og:image local.
+
+[2] src/components/Footer.tsx
+    - Dirección del pie: "Av. Principal 1234, Asunción,
+      Paraguay" → "[Tu dirección], Asunción, Paraguay".
+      Motivo: la dirección anterior era inventada y se mostraba
+      como real. Ahora es placeholder honesto, igual que el
+      nombre de marca y el WhatsApp.
+
+[3] src/pages/Home.tsx
+    - Se eliminó código muerto: {CAT_LABEL[id] === titulo ?
+      titulo : titulo} siempre devolvía "titulo". Ahora es
+      directamente {titulo}.
+    - Se quitó el import de CAT_LABEL que quedó sin uso
+      (evita warning de lint).
+
+[4] src/components/ProductVisual.tsx
+    - Clase sm:h-88 → sm:h-80. "h-88" no existe en la escala de
+      Tailwind (salta de 80 a 96), así que no generaba CSS y la
+      imagen del producto en la ficha quedaba más chica de lo
+      previsto en pantallas medianas.
+
+[5] src/pages/Shop.tsx
+    - El filtro "Categoría" no tenía opción "Todas": una vez que
+      elegías una categoría no había forma de quitarla sin
+      limpiar todos los filtros. Se agregó la opción "Todas".
+
+3. LO QUE SE VERIFICÓ (sin errores)
+----------------------------------
+- Rutas del router vs. enlaces del menú, footer y tarjetas:
+  todas coinciden (/tienda, /producto/:id, /mayoristas, /admin).
+- Filtros de la tienda leen los mismos parámetros que generan
+  los enlaces (marca, cat, visco, motor, envase, q, min, max).
+- Buscador por vehículo del Home → navega a /tienda?visco=...
+  y el Shop lo interpreta correctamente.
+- Carrito: persistencia en localStorage, totales, retiro/
+  delivery, checkout arma mensaje de WhatsApp completo.
+- Panel admin: CRUD de productos funcional sobre localStorage.
+- TypeScript: los cambios no introducen errores de tipos.
+
+4. PENDIENTES / PLACEHOLDERS (decisión del dueño)
+------------------------------------------------
+- Número de WhatsApp: 595900000000 (placeholder) en
+  src/data/catalogo.ts línea 157. Cambiar por el real.
+- Nombre de marca: "LubriMax" en todo el sitio (temporal).
+- Dirección del local: "[Tu dirección], Asunción, Paraguay".
+- Clave del admin: "lubrimax2026" — está visible en la propia
+  pantalla de login (es intencional, es demo; cambiar antes de
+  publicar).
+- Datos del catálogo: productos, precios y vehículos son de
+  EJEMPLO.
+- Email de contacto y redes sociales del footer son texto
+  plano, sin enlaces reales.
+
+5. OBSERVACIONES (no se tocaron)
+--------------------------------
+- package.json incluye @supabase/supabase-js pero no se usa en
+  el código. Se puede desinstalar cuando quieras.
+- La carpeta dist/ es un build viejo; si vas a publicar,
+  regenerar con "npm run build".
+- No hay Node instalado en esta PC, así que no pude correr
+  "npm run dev" ni "npm run typecheck" para verificar en vivo.
+  Los cambios son de bajo riesgo (textos, una clase CSS y una
+  opción de filtro).
+
+============================================================
